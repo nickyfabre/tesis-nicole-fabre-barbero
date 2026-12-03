@@ -2,17 +2,17 @@
 
 <p class="logo"><img src="logo_fcen.png" alt="FCEN-UBA" width="160"></p>
 
-<p class="inst">Universidad de Buenos Aires<br>Facultad de Ciencias Exactas y Naturales</p>
+<p class="inst">University of Buenos Aires<br>Faculty of Exact and Natural Sciences</p>
 
-<p class="kind">Tesis para optar por el título de Licenciada en Ciencias Biológicas</p>
+<p class="kind">Thesis submitted for the degree of Licentiate in Biological Sciences</p>
 
-<p class="title">Asignación taxonómica proporcional de péptidos compartidos y ponderación por probabilidad de error para estimar la biomasa microbiana en metaproteómica</p>
+<p class="title">Proportional taxonomic allocation of shared peptides and error-probability weighting to estimate microbial biomass in metaproteomics</p>
 
-<p class="people"><strong>Autora:</strong> Nicole Fabre Barbero<br><strong>Director:</strong> Dr. Lukas Käll<br><strong>Codirector:</strong> Dr. Germán Rosano</p>
+<p class="people"><strong>Author:</strong> Nicole Fabre Barbero<br><strong>Supervisor:</strong> Dr. Lukas Käll<br><strong>Co-supervisor:</strong> Dr. Germán Rosano</p>
 
-<p class="place"><strong>Lugar de trabajo:</strong> Science for Life Laboratory (SciLifeLab), KTH Royal Institute of Technology, Estocolmo, Suecia (trabajo remoto)</p>
+<p class="place"><strong>Place of work:</strong> Science for Life Laboratory (SciLifeLab), KTH Royal Institute of Technology, Stockholm, Sweden (remote work)</p>
 
-<p class="date">Diciembre de 2026</p>
+<p class="date">December 2026</p>
 
 
 </div>
