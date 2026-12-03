@@ -9,7 +9,7 @@ con el mismo diseño que las figuras en inglés y coma decimal.
 
 Lee:  analysis/kleiner_benchmark/results/unfiltered/{per_species,threshold_sweep}.tsv
       analysis/simulations/results/study{A,B,C}_*_per_community.tsv
-Escribe: thesis/thesis es/figuras/figura1.png ... figura5.png
+Escribe: thesis/thesis es/figuras/{umbral,abundancia,simulaciones}.png
 """
 from pathlib import Path
 
@@ -114,7 +114,7 @@ def figura2(ps, path):
         ax.set_xticks(range(len(ARMS)), [ES[a] for a in ARMS], rotation=30, ha="right")
         ax.set_title(f"{c} (n = {len(wide)} cepas)")
         ax.axhline(1, color="black", lw=0.5, ls=":")
-    axes[0].set_ylabel("desvío en veces respecto de lo agregado\n(1 = perfecto)")
+    axes[0].set_ylabel("error en veces respecto de lo agregado\n(1 = perfecto)")
     fig.suptitle("Error por cepa, pareado entre estrategias (barra negra = mediana)")
     fig.tight_layout()
     fig.savefig(path, dpi=200)
@@ -124,7 +124,7 @@ def figura2(ps, path):
 # ----------------------------------------------------------------- Figura 3: barrido de umbrales
 def figura3(sw, path):
     sweep = (0.001, 0.01, 0.05, 0.1, 0.25, 0.5, 1.01)  # 1.01 = sin umbral
-    metrics = [("median_xfold", "mediana del\ndesvío en veces"), ("L1", "distancia L1"),
+    metrics = [("median_xfold", "mediana del\nerror en veces"), ("L1", "distancia L1"),
                ("absent_leakage_pct", "señal en cepas\nausentes (%)")]
     fig, axes = plt.subplots(len(metrics), 3, figsize=(12, 8), sharex=True)
     xs = list(range(len(sweep)))
@@ -145,14 +145,20 @@ def figura3(sw, path):
             if i == len(metrics) - 1:
                 ax.set_xticks(xs, labels_x, rotation=45)
     axes[0, 0].legend(frameon=False)
-    fig.supxlabel("umbral de PEP (se conservan los PSM con PEP < umbral)")
-    fig.suptitle("¿Depende el resultado del umbral? (línea plana = no)")
+    fig.supxlabel("Umbral de PEP (se conservan las identificaciones con PEP < umbral)")
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     plt.close(fig)
 
 
 # ----------------------------------------------------------------- Figura 4: EM vs EM + PEP por abundancia
+OFFS = {("Constant", "F0"): ((-5, 3), "right"), ("Constant", "P22"): ((5, -3), "left"),
+        ("Constant", "BXL"): ((-6, 2), "right"),
+        ("Uneven", "841"): ((30, 22), "left"), ("Uneven", "Ne1"): ((6, -3), "left"),
+        ("Uneven", "BXL"): ((30, 8), "left"), ("Uneven", "Nm1"): ((75, 0), "left"),
+        ("Uneven", "Nu1"): ((6, -3), "left"), ("Uneven", "F0"): ((6, -3), "left")}
+
+
 def figura4(ps, path):
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.6))
     for ax, c in zip(axes, CONDITIONS):
@@ -168,15 +174,18 @@ def figura4(ps, path):
         for s in a.index:
             r = a.xfold[s] / b.xfold[s]
             if r > 1.8 or r < 1 / 1.8:
-                ax.annotate(s, (a.xfold[s], b.xfold[s]), xytext=(4, -10), textcoords="offset points",
-                            fontsize=8.5, color=INK)
+                off, ha = OFFS.get((c, s), ((4, -10), "left"))
+                ax.annotate(s, (a.xfold[s], b.xfold[s]), xytext=off, textcoords="offset points",
+                            fontsize=8.5, color=INK, ha=ha,
+                            arrowprops=(dict(arrowstyle="-", color=QUIET, lw=0.6, shrinkA=1, shrinkB=3)
+                                        if abs(off[0]) >= 20 else None))
         ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(lim); ax.set_ylim(lim)
         better = int((b.log10_error < a.log10_error).sum())
         ax.set_title(f"{c}: {better}/{len(a)} cepas mejoran con PEP", fontsize=11)
-        ax.set_xlabel("desvío en veces, EM con umbral estricto")
+        ax.set_xlabel("error en veces, EM con umbral estricto")
         ax.text(0.97, 0.04, "debajo de la línea = mejor con PEP", transform=ax.transAxes, ha="right",
                 fontsize=8.5, color=QUIET)
-    axes[0].set_ylabel("desvío en veces, EM + PEP (sin umbral)")
+    axes[0].set_ylabel("error en veces, EM + PEP (sin umbral)")
     axes[0].legend(frameon=False, loc="upper left", fontsize=9)
     fig.tight_layout()
     fig.savefig(path, dpi=200)
@@ -190,14 +199,14 @@ def figura5(dfa, dfb, dfc, path, n_communities=20):
     styles = {"EM, no threshold": ":"}
     shown = ["Unique", "Proportional", "EM", "EM + PEP", "EM, no threshold"]
     panels = [
-        (dfa, "false_rate", "Identificaciones falsas (%)", "L1", "A  Más errores de identificación", 100),
-        (dfa, "false_rate", "Identificaciones falsas (%)", "absent_leakage_pct", "A  Señal en especies ausentes", 100),
+        (dfa, "false_rate", "Identificaciones falsas (%)", "L1", "A1  Más identificaciones falsas", 100),
+        (dfa, "false_rate", "Identificaciones falsas (%)", "absent_leakage_pct", "A2  Señal en especies ausentes", 100),
         (dfb, "unique_pct", "Péptidos únicos (%)", "L1", "B  Más péptidos compartidos", 1),
         (dfc, "false_rate", "Identificaciones falsas (%)", "rare_median_xfold",
-         "C  La confianza depende de la intensidad:\n    especies por debajo del 1 %", 100),
+         "C  La confianza depende de la intensidad\n    (especies por debajo del 1 %)", 100),
     ]
     ylabels = {"L1": "distancia L1 (menor = mejor)", "absent_leakage_pct": "señal en especies ausentes (%)",
-               "rare_median_xfold": "mediana del desvío en veces\n(1 = perfecto)"}
+               "rare_median_xfold": "mediana del error en veces\n(1 = perfecto)"}
     fig, axes = plt.subplots(2, 2, figsize=(11, 8.5))
     for ax, (df, x, xlab, metric, title, scale) in zip(axes.flat, panels):
         if x == "unique_pct":
@@ -217,7 +226,6 @@ def figura5(dfa, dfb, dfc, path, n_communities=20):
         ax.set_xlabel(xlab)
         ax.set_ylabel(ylabels[metric])
     axes[0, 0].legend(frameon=False, fontsize=8.5)
-    fig.suptitle(f"Comunidades simuladas (30 especies, {n_communities} por punto; barras = error estándar)")
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     plt.close(fig)

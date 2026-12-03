@@ -20,7 +20,7 @@ Peptide intensities from quantMS are allocated over a species tree. Five strateg
 | `files/` | Inputs: SDRF file, mock-community recipe (`amounts_species.tsv`) and reference database (`Mock_Comm_RefDB_V3.fasta`) |
 | `thesis/` | Scripts that draw the thesis figures, and the figures (`figures/` in English, `thesis es/figuras/` in Spanish) |
 
-The supplementary tables of the thesis (S1–S12) are the `.tsv` files listed in Supplementary material III.
+The supplementary tables of the thesis (S1–S12) are the `.tsv` files listed in Supplementary material III; Table S13 (composition of the mock community) is in Supplementary material IV.
 
 ## Installation
 
@@ -39,7 +39,7 @@ From `analysis/kleiner_benchmark/`:
 2. Main analysis (unfiltered table):
    `python thesis_benchmark.py --mode unfiltered --peptides ../../files/unfiltered/fileSDRF_Run_1_2.sdrf_openms_design_triqler_in.tsv --sdrf ../../files/fileSDRF_Run_1_2.sdrf.tsv --recipe ../../files/amounts_species.tsv --taxonomy taxonomy.json --outdir results/unfiltered`
 3. Sensitivity analysis (standard 1 % FDR table): the same command with `--mode filtered`, `--peptides ../../files/fileSDRF_Run_1_2.sdrf_openms_design_triqler_in.tsv` and `--outdir results/filtered`.
-4. Figures: `python make_result_figures.py results/unfiltered results/unfiltered`; thesis figures: `python thesis/make_figures_r5.py` and `python "thesis/thesis es/make_figures_es.py"` from the repository root.
+4. Figures: `python make_result_figures.py results/unfiltered results/unfiltered`; thesis figures: `python thesis/make_figures_r5.py`, `python thesis/make_figures_en.py` and `python "thesis/thesis es/make_figures_es.py"` from the repository root.
 
 Simulations (about 10 minutes): `python analysis/simulations/run_simulations.py`.
 

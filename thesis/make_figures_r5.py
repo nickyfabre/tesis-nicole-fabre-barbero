@@ -5,7 +5,7 @@
 
 Draws, from the saved result tables (nothing is recomputed):
   - method figure (five arms on a toy example), with the two panels separated;
-  - x-fold deviation of the four sharing strains vs the rest, per arm;
+  - x-fold error of the four sharing strains vs the rest, per arm;
   - estimated vs expected abundance of the three clades that carry the shared signal.
 
 Writes thesis/thesis es/figuras/{metodo,cepas_compartidas,clados}.png
@@ -50,7 +50,7 @@ T = {
         notes=["pep3 (compartido) se descarta", "pep3 queda en el nodo del género",
                "pep3 se reparte 3:1, como la evidencia única", "mismo resultado aquí (poco compartido)",
                "C gana 7 por pep5; D recibe 2 por pep6"],
-        ylab="desvío en veces respecto de lo agregado\n(1 = perfecto, escala log)",
+        ylab="error en veces respecto de lo agregado\n(1 = perfecto, escala log)",
         rest="resto de las cepas: mediana (línea) y RIC (banda)",
         clade_names={"tax379": "841 + VF\nRhizobium", "tax1280": "137 + 259\nS. aureus",
                      "tax543": "K12 + LT2\nEnterobacteriaceae"},
@@ -69,7 +69,7 @@ T = {
         notes=["pep3 (shared) is discarded", "pep3 stays at the genus node",
                "pep3 is split 3:1, like the unique evidence", "same result here (little sharing)",
                "C gains 7 from pep5; D receives 2 from pep6"],
-        ylab="x-fold deviation from input\n(1 = perfect, log scale)",
+        ylab="x-fold error relative to input\n(1 = perfect, log scale)",
         rest="other strains: median (line) and IQR (band)",
         clade_names={"tax379": "841 + VF\nRhizobium", "tax1280": "137 + 259\nS. aureus",
                      "tax543": "K12 + LT2\nEnterobacteriaceae"},
